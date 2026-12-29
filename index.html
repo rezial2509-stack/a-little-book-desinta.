@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5eee5">
+<title>A Little Book for Teh Desinta</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--paper:#fffaf2;--paper2:#f8f0e6;--ink:#51463f;--muted:#8d7d71;--rose:#b97880;--rose2:#d9a9a8;--sage:#929b80;--line:#e8dacc;--shadow:0 24px 70px #5b44301c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eee6dc;color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+button{font:inherit}
+.stage{min-height:100svh;display:grid;place-items:center;padding:28px 14px 92px;position:relative;background:radial-gradient(ellipse at 14% 12%,#fffaf3 0,transparent 34%),radial-gradient(ellipse at 90% 85%,#e4d7c8 0,transparent 32%),linear-gradient(135deg,#f4ece2,#ece3d8)}
+.stage:before,.stage:after{content:"✿";position:fixed;color:#c99c91;opacity:.18;font-size:140px;pointer-events:none}
+.stage:before{left:-34px;top:8%}.stage:after{right:-22px;bottom:7%;font-size:110px}
+.book-shell{width:min(100%,760px);position:relative;z-index:1}
+.book-top{display:flex;align-items:center;justify-content:space-between;margin:0 4px 12px;color:#8c796c;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.book{position:relative;min-height:600px;background:var(--paper);border:1px solid #fff;border-radius:5px 18px 18px 5px;box-shadow:var(--shadow);overflow:hidden;isolation:isolate}
+.book:before{content:"";position:absolute;left:0;top:0;bottom:0;width:17px;background:linear-gradient(90deg,#d8c9b8,#f5e9dc 42%,#fffaf2);border-right:1px solid #e7d9ca;z-index:3}
+.page{position:absolute;inset:0 0 0 17px;padding:clamp(26px,6vw,58px) clamp(23px,7vw,70px) 68px;opacity:0;visibility:hidden;transform:translateX(22px) rotateY(-2deg);transition:opacity .38s ease,transform .48s ease,visibility .38s;overflow:auto;background:linear-gradient(110deg,#fffaf2,#fffdf8 60%,#fbf5eb)}
+.page.active{opacity:1;visibility:visible;transform:translateX(0) rotateY(0);z-index:2}
+.page.leaving{transform:translateX(-24px) rotateY(2deg);opacity:0}
+.page:after{content:"";position:absolute;inset:14px 14px 14px 0;border:1px solid #eadfd2;pointer-events:none;z-index:-1}
+.page-number{position:absolute;right:28px;bottom:23px;color:#b49c88;font:13px 'Caveat',cursive}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:600}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(44px,9vw,76px);line-height:1.03;color:#8d6261;margin:17px 0 12px}
+h2{font-size:clamp(30px,6vw,45px);line-height:1.1;color:#8d6261;margin:12px 0 16px}
+.script{font:clamp(24px,5vw,34px) 'Caveat',cursive;color:#a77972}
+.center{text-align:center}
+.cover-content{min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.cover-flower{font-size:34px;letter-spacing:12px;color:#c18d88;margin:14px 0}
+.cover-sub{font:25px 'Caveat',cursive;color:#a77c70;margin:7px 0 28px}
+.cover-stamp{width:94px;height:94px;border:1px solid #d7b7a5;border-radius:50%;display:grid;place-items:center;color:#ad7b77;font:23px 'Caveat',cursive;transform:rotate(-9deg);margin:10px}
+.primary,.secondary{border:0;border-radius:30px;padding:13px 22px;cursor:pointer;transition:.2s;letter-spacing:.3px}
+.primary{background:#ad7378;color:white;box-shadow:0 8px 20px #ad737833}
+.secondary{background:#f1e5da;color:#876a62;border:1px solid #e6d6c8}
+.primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.envelope-area{display:grid;place-items:center;min-height:380px}
+.envelope{width:min(270px,75vw);height:180px;position:relative;background:#e7c4bd;border-radius:7px;box-shadow:0 18px 30px #8e5e5a24;cursor:pointer;outline:none}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#d7aaa5 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49.5%,#d7aaa5 50%) right/50% 100% no-repeat;z-index:2}
+.envelope:after{content:"";position:absolute;left:0;right:0;bottom:0;border-left:135px solid transparent;border-right:135px solid transparent;border-bottom:100px solid #d9b0a9;z-index:3}
+.flap{position:absolute;top:0;left:0;width:0;height:0;border-left:135px solid transparent;border-right:135px solid transparent;border-top:105px solid #cb9693;transform-origin:top;transition:transform .75s ease;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:76px;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff4e9;color:#ae7378;font-size:20px;box-shadow:0 2px 7px #714c4025}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.letter-card{max-width:530px;margin:22px auto 0;padding:clamp(20px,4vw,34px);background:#fffdf8;border:1px solid #eadfd2;box-shadow:0 10px 28px #775e4912;position:relative}
+.letter-card:before{content:"";position:absolute;top:-10px;left:calc(50% - 48px);width:96px;height:22px;background:#d8b9a2aa;transform:rotate(-3deg)}
+.letter-card p{font:16px/1.95 'Playfair Display',serif;color:#62544b;margin:0 0 14px}
+.letter-card .salute{font:22px 'Caveat',cursive;color:#a87376;margin-bottom:12px}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,4vw,30px);align-items:center;margin:25px auto 0;max-width:540px}
+.polaroid{background:#fff;padding:10px 10px 34px;box-shadow:0 10px 22px #5e4b3c20;transform:rotate(-2deg);position:relative;cursor:pointer;transition:transform .25s}
+.polaroid:nth-child(2){transform:rotate(2.5deg);margin-top:38px}
+.polaroid:hover{transform:rotate(0) translateY(-5px)}
+.polaroid img{width:100%;height:clamp(180px,38vw,290px);object-fit:cover;display:block}
+.polaroid:nth-child(2) img{object-position:center 58%}
+.polaroid .caption{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font:19px 'Caveat',cursive;color:#8d7168}
+.photo-note{text-align:center;color:#9b897d;font:20px 'Caveat',cursive;margin-top:22px}
+.wishes{display:grid;gap:13px;max-width:500px;margin:25px auto}
+.wish{padding:14px 17px;background:#f8f0e7;border-left:3px solid #c99491;font:20px 'Caveat',cursive;color:#826b60;box-shadow:0 4px 12px #745b4410}
+.final-flower{font-size:42px;letter-spacing:10px;color:#c18d88;margin:25px 0}
+.final-line{font:clamp(23px,5vw,31px)/1.5 'Playfair Display',serif;font-style:italic;color:#8c6865;max-width:470px;margin:20px auto}
+.nav{position:fixed;z-index:10;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fffaf0eF;border:1px solid #e8dacc;border-radius:40px;box-shadow:0 8px 25px #59432c1b;backdrop-filter:blur(8px)}
+.nav button{border:0;background:transparent;color:#8e6d67;padding:9px 13px;border-radius:24px;cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:not-allowed}
+.nav .next{background:#ad7378;color:white}
+.counter{font-size:11px;letter-spacing:1px;color:#9a887c;min-width:44px;text-align:center}
+.music{position:fixed;right:16px;top:16px;z-index:11;border:1px solid #e6d7c8;background:#fffaf0eF;color:#8e6d67;border-radius:30px;padding:10px 14px;font-size:12px;box-shadow:0 5px 18px #59432c12;cursor:pointer}
+.music.on{background:#ad7378;color:white;border-color:#ad7378}
+.hint{font-size:12px;color:#9a887c;margin-top:17px}
+.petal{position:fixed;top:-30px;z-index:15;pointer-events:none;color:#c98e91;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(500deg);opacity:0}}
+.lightbox{position:fixed;inset:0;background:#241c1bdc;z-index:30;display:none;place-items:center;padding:22px}
+.lightbox.show{display:grid}
+.lightbox img{max-width:min(92vw,800px);max-height:82vh;object-fit:contain;box-shadow:0 20px 70px #0008}
+.lightbox button{position:absolute;top:18px;right:18px;border:0;background:#fff;color:#51463f;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}
+@media(max-width:560px){.book{min-height:620px}.page{padding:35px 22px 65px}.cover-content{min-height:500px}.photo-grid{gap:13px}.polaroid{padding:7px 7px 30px}.polaroid img{height:210px}.polaroid .caption{font-size:16px}.music{top:10px;right:10px}.book-top{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<button class="music" id="musicBtn" aria-label="Putar musik piano">♫ Musik: mati</button>
+<main class="stage">
+ <div class="book-shell">
+  <div class="book-top"><span> A LITTLE BOOK OF WISHES </span><span id="topCount">01 / 06</span></div>
+  <section class="book" aria-live="polite">
+   <article class="page active" data-page="0">
+    <div class="cover-content">
+     <div class="eyebrow">A special little surprise</div>
+     <div class="cover-flower">✿ ✧ ❀</div>
+     <h1>A Little<br><em>Book</em></h1>
+     <div class="cover-sub">made just for you</div>
+     <div class="cover-stamp">for<br>Teh Desinta ♡</div>
+     <button class="primary" onclick="go(1)">Open this little book →</button>
+     <div class="hint">A small collection of love, wishes, and memories.</div>
+    </div>
+    <span class="page-number">01</span>
+   </article>
+   <article class="page" data-page="1">
+    <div class="center">
+     <div class="eyebrow">A little surprise</div>
+     <h2>Something<br>for you</h2>
+     <p class="script">There's something I'd like you to read...</p>
+    </div>
+    <div class="envelope-area">
+     <div>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop">
+       <div class="flap"></div><div class="seal">♡</div>
+      </div>
+      <p class="center hint" id="envelopeHint">Sentuh amplop untuk membukanya</p>
+     </div>
+    </div>
+    <span class="page-number">02</span>
+   </article>
+   <article class="page" data-page="2">
+    <div class="center"><div class="eyebrow">Words from the heart</div><h2>A letter for you</h2></div>
+    <div class="letter-card">
+     <div class="salute">Untuk Teh Desinta,</div>
+     <p>Selamat ulang tahun, Teh. Semoga bertambahnya usia membawa lebih banyak hal baik, ketenangan, dan kebahagiaan dalam setiap langkah. Semoga hari-hari yang datang selalu punya cara sederhana untuk membuat Teh tersenyum.</p>
+     <p>Semoga segala doa yang selama ini tersimpan dalam diam perlahan menemukan jalannya untuk menjadi nyata. Apa pun yang sedang Teh usahakan, semoga dimudahkan jalannya dan berakhir dengan sesuatu yang indah.</p>
+     <p>Kalau suatu hari perjalanan terasa tidak mudah, semoga selalu ada kekuatan untuk melewatinya dan orang-orang baik yang menemani. Terima kasih sudah menjadi bagian dari cerita keluarga ini. Semoga dunia selalu memberi ruang bagi Teh untuk tumbuh, bermimpi, dan bahagia.</p>
+     <p>Sehat selalu ya, Teh. Semoga hal-hal baik selalu menemukan jalan pulang kepada Teh. ♡</p>
+    </div>
+    <span class="page-number">03</span>
+   </article>
+   <article class="page" data-page="3">
+    <div class="center"><div class="eyebrow">Little memories</div><h2>Some moments<br>to keep</h2><p class="script">A few little pieces of our story.</p></div>
+    <div class="photo-grid">
+     <div class="polaroid" data-photo="beach"><img src="assets/memory-beach.jpg" alt="Kenangan bersama di tepi pantai"><div class="caption">A day by the sea ♡</div></div>
+     <div class="polaroid" data-photo="garden"><img src="assets/memory-garden.jpg" alt="Kenangan bersama di antara pepohonan"><div class="caption">A sunny little day</div></div>
+    </div>
+    <p class="photo-note">Some moments become memories we carry quietly.</p>
+    <span class="page-number">04</span>
+   </article>
+   <article class="page" data-page="4">
+    <div class="center"><div class="eyebrow">A thousand wishes</div><h2>For your days<br>ahead</h2><p class="script">A few wishes, from the heart.</p></div>
+    <div class="wishes">
+     <div class="wish">May happiness find you, even in the smallest things.</div>
+     <div class="wish">May your quiet prayers find their way home.</div>
+     <div class="wish">May every new chapter bring you peace and courage.</div>
+     <div class="wish">May life be gentle with you, today and always.</div>
+    </div>
+    <div class="center script">With all the good wishes for you. ✿</div>
+    <span class="page-number">05</span>
+   </article>
+   <article class="page" data-page="5">
+    <div class="cover-content">
+     <div class="eyebrow">The last chapter</div>
+     <div class="final-flower">✿ ❀ ✧</div>
+     <h2>Another beautiful<br>chapter begins</h2>
+     <p class="final-line">“Every beautiful story deserves another beautiful chapter.”</p>
+     <div class="script">Selamat ulang tahun, Teh Desinta.</div>
+     <p style="color:#8d7d71;line-height:1.8;margin-top:15px">Semoga bahagia selalu menyertai langkah Teh.<br>Sehat selalu ya, Teh! ♡</p>
+     <button class="secondary" onclick="go(0)">↶ Read from the beginning</button>
+    </div>
+    <span class="page-number">06</span>
+   </article>
+  </section>
+ </div>
+</main>
+<nav class="nav" aria-label="Navigasi halaman">
+ <button id="prev" onclick="go(current-1)" disabled>← Prev</button>
+ <span class="counter" id="counter">1 / 6</span>
+ <button class="next" id="next" onclick="go(current+1)">Next →</button>
+</nav>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto kenangan diperbesar">
+ <button id="closeLightbox" aria-label="Tutup foto">×</button><img id="largePhoto" alt="Foto kenangan">
+</div>
+<script>
+let current=0;
+const pages=[...document.querySelectorAll('.page')];
+function go(n){
+ if(n<0||n>=pages.length||n===current)return;
+ const old=current;pages[old].classList.remove('active');pages[old].classList.add('leaving');
+ current=n;pages[current].classList.add('active');
+ setTimeout(()=>pages[old].classList.remove('leaving'),500);
+ document.getElementById('counter').textContent=(current+1)+' / '+pages.length;
+ document.getElementById('topCount').textContent=String(current+1).padStart(2,'0')+' / 06';
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').disabled=current===pages.length-1;
+ if(current===5) petals(15);
+}
+document.getElementById('envelope').addEventListener('click',()=>{
+ const e=document.getElementById('envelope');e.classList.add('open');
+ document.getElementById('envelopeHint').textContent='Surat kecil ini untuk Teh Desinta ♡';
+ setTimeout(()=>go(2),1050);
+});
+document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.getElementById('envelope').click();}});
+function petals(n=16){
+ const chars=['✿','❀','✧','·'];
+ for(let i=0;i<n;i++){const p=document.createElement('span');p.className='petal';p.textContent=chars[Math.floor(Math.random()*chars.length)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*17)+'px';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(5+Math.random()*5)+'s';p.addEventListener('animationend',()=>p.remove());document.body.appendChild(p);}
+}
+document.querySelectorAll('.polaroid').forEach(card=>card.addEventListener('click',()=>{
+ const img=card.querySelector('img');document.getElementById('largePhoto').src=img.src;document.getElementById('lightbox').classList.add('show');
+}));
+function closePhoto(){document.getElementById('lightbox').classList.remove('show');}
+document.getElementById('closeLightbox').addEventListener('click',closePhoto);
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closePhoto();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto();if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);});
+
+// Original, gentle piano-like melody synthesized in the browser; no copyrighted recording.
+let audio=null, musicOn=false, loop=null, noteIndex=0;
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
+function playNote(freq,when,duration=.95){
+ const osc=audio.createOscillator(), overtone=audio.createOscillator(), gain=audio.createGain(), tone=audio.createGain();
+ osc.type='triangle';osc.frequency.setValueAtTime(freq,when);
+ overtone.type='sine';overtone.frequency.setValueAtTime(freq*2,when);
+ gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(.12,when+.025);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ tone.gain.value=.18;osc.connect(gain);overtone.connect(tone);tone.connect(gain);gain.connect(audio.destination);
+ osc.start(when);overtone.start(when);osc.stop(when+duration+.03);overtone.stop(when+duration+.03);
+}
+function melodyStep(){if(!musicOn||!audio)return;const now=audio.currentTime;playNote(melody[noteIndex%melody.length],now,.9);if(noteIndex%4===0)playNote(melody[(noteIndex+4)%melody.length]/2,now,.8);noteIndex++;}
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+ if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+ if(audio.state==='suspended')await audio.resume();
+ musicOn=!musicOn;
+ if(musicOn){melodyStep();loop=setInterval(melodyStep,1050);musicBtn.textContent='♫ Musik: menyala';musicBtn.classList.add('on');}
+ else{clearInterval(loop);musicBtn.textContent='♫ Musik: mati';musicBtn.classList.remove('on');}
+});
+</script>
+</body></html>
